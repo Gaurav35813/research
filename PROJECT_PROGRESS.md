@@ -79,8 +79,8 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 - Repository: `https://github.com/Gaurav35813/research.git`.
 - Branch: `main`.
 - Previous documentation commit: `d4170ab7e2c4af4b3e78acb07e0d1c3233a06872`.
-- IDD-3D plan commit: to be recorded after commit.
-- Push status: pending verification.
+- IDD-3D plan commit: `c3790df333b84a809eba248281f5f6c1db92d730`.
+- Push status: verified on `origin/main`; the remote head matched the IDD-3D plan commit before this progress update.
 
 ## Experimental results
 
