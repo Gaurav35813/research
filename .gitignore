@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments and local configuration
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Local datasets and videos (keep directory placeholders only)
+data/**
+!data/.gitkeep
+!data/**/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mpeg
+*.mpg
+
+# Model weights and checkpoints
+models/**
+!models/.gitkeep
+!models/**/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Generated outputs and caches
+results/**
+!results/.gitkeep
+!results/**/.gitkeep
+.cache/
+.cache/**
+*.tmp
+*.temp
+*.log
+
+# Keep results directory placeholders while ignoring generated artifacts
+!results/
+!results/*/
+!results/*/.gitkeep
