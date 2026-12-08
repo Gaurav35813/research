@@ -59,6 +59,10 @@ Planned metric families:
 
 Metrics requiring unavailable ground truth must be marked as not calculable; no results are available until runs and annotations exist.
 
+## Dataset selection
+
+IDD-3D (Indian Driving Dataset for 3D Unstructured Road Scenes, WACV 2023) is the selected dataset. Use synchronized camera frames for the YOLO and SAM experiments and use compatible annotations/instance IDs for evaluation. It is multimodal and includes LiDAR and 3D annotations; availability of explicit collision-event labels and intersection-only sequences is not established. Confirm camera/annotation alignment and define any additional collision-event annotation protocol before evaluating risk prediction. Acquisition requirements and status are recorded in docs/IDD3D_DATASET.md.
+
 ## Data and experiment records
 
 Keep large/private source videos, datasets, model checkpoints, and generated artifacts out of Git by default. Record dataset identity, split, frame selection, configuration, metrics, and observations for each actual experiment in `EXPERIMENT_LOG.md`. Never fabricate a dataset or result.

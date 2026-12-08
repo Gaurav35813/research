@@ -44,7 +44,9 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 - 2026-12-08: Inspected the specified `research.git` repository. It contained only a starter README at the initial commit; the working tree was clean on `main`.
 - 2026-12-08: Added project policy, research context, progress and experiment log documents, ignore rules, and the planned directory skeleton.
-- No model code or experiment has been implemented or executed as part of this setup task.
+- 2026-12-08: Selected IDD-3D and verified the official project page, catalog, and download route. The catalog lists 236 GiB; the download portal requires account login and displays a license before download.
+- 2026-12-08: Checked storage and project data folder. C: has about 237 GiB free, and `data/` contains only `.gitkeep`; the full dataset has not been downloaded because there is not enough room for reliable download and extraction.
+- No model code or experiment has been implemented or executed as part of this session.
 
 ## Current working files and structure
 
@@ -53,29 +55,32 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 - `PROJECT_PROGRESS.md` — implementation status and next tasks.
 - `EXPERIMENT_LOG.md` — empty run log template; no experiment has been performed.
 - `.gitignore` — excludes data, videos, checkpoints, credentials, caches, and generated outputs.
-- `data/`, `models/`, `src/`, `tests/`, `results/`, and `docs/` — planned project directories; currently contain placeholders only.
+- `docs/IDD3D_DATASET.md` — selected dataset, official sources, applicability, access requirements, and storage constraints.
+- `data/`, `models/`, `src/`, `tests/`, `results/`, and `docs/` — planned project directories.
 
 ## Known issues and limitations
 
 - No source code, dataset, ground-truth annotations, or checkpoints are present yet.
+- Full IDD-3D acquisition requires a volume with substantially more free space and a user account plus review/acceptance of the official dataset license.
+- The dataset is multimodal with LiDAR and 3D annotations; camera alignment, usable sequences, and intersection/conflict cases must be checked after access.
+- Explicit collision-event ground truth has not been confirmed and may require a separate annotation protocol.
 - Dependency and hardware compatibility have not been validated; no model was loaded.
-- Camera calibration, dataset split, evaluation frames, prediction horizon, and validation-derived collision thresholds remain to be selected.
 - All experimental metrics are pending; none have been measured.
 
 ## Latest validation
 
-- Documentation validation: passed required-heading, exactly-two-experiment, and planned-directory checks.
-- Ignore-rule validation: passed sample video, dataset, model checkpoint, credential, cache, and generated-results checks; directory placeholders remain includable.
-- `git diff --check`: passed.
-- Automated/code tests: not run; no application code or tests exist yet.
+- Verified the official catalog lists IDD-3D as 236 GiB.
+- Verified the official download route redirects to account login and indicates a dataset license is shown before download.
+- Verified representative data, video, checkpoint, credential, cache, and results paths are ignored by Git.
+- Documentation checks are recorded with the dataset plan commit; application tests were not run because no application code exists.
 
 ## Latest Git information
 
 - Repository: `https://github.com/Gaurav35813/research.git`.
 - Branch: `main`.
-- Starting commit inspected: `dda9c269c5e1415abfb8d68335a786072d08a891` (initial commit).
-- Documentation setup commit: `904979a46bd7f383105b042306bf187d27de4bd6`.
-- Push status: verified on `origin/main`; remote head matched the setup commit before this progress-hash update.
+- Previous documentation commit: `d4170ab7e2c4af4b3e78acb07e0d1c3233a06872`.
+- IDD-3D plan commit: to be recorded after commit.
+- Push status: pending verification.
 
 ## Experimental results
 
@@ -90,7 +95,7 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 ## Next recommended tasks
 
-1. Confirm a dataset and annotation format and document the selected split and evaluation frames.
-2. Define a supported Python/dependency environment for YOLO11, ByteTrack, SAM 2.1, and the target hardware.
-3. Implement and test the YOLO11 + ByteTrack pipeline incrementally, without marking it complete until verified.
-4. Add the common trajectory and collision-risk interfaces before the SAM implementation so both experiments can be compared consistently.
+1. Arrange a volume with at least 500 GiB free, then sign in to the official IDD portal and review/accept its dataset license.
+2. Download IDD-3D from the official portal into the ignored `data/` directory and verify its archive and contents.
+3. Inspect camera/annotation alignment, sequence splits, and collision-event labels before fixing the evaluation protocol.
+4. Define a supported Python/dependency environment for YOLO11, ByteTrack, SAM 2.1, and the target hardware.
