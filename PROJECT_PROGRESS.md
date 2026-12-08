@@ -45,7 +45,7 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 - 2026-12-08: Inspected the specified `research.git` repository. It contained only a starter README at the initial commit; the working tree was clean on `main`.
 - 2026-12-08: Added project policy, research context, progress and experiment log documents, ignore rules, and the planned directory skeleton.
 - 2026-12-08: Changed the acquisition target to **IDD Temporal Test — Part II (7.8 GB)** based on the official INSAAN catalog. The catalog describes nearby frames (±15) around IDD Segmentation and Detection images; this temporal package is more manageable than the initially considered 236 GiB IDD-3D package.
-- 2026-12-08: Confirmed C: has about 237 GiB free and `data/` contains only `.gitkeep`. The official portal redirected to account registration, so the package was not downloaded; registration/sign-in and review/acceptance of the portal license require the user.
+- 2026-12-08: Confirmed C: has about 237 GiB free and `data/` contains only `.gitkeep`. The official portal initially redirected to account registration; after access was established, the user started the download in Edge. At the latest check, `idd_temporal_test_2.zip` was downloading (396 MB of 7.8 GB; Edge estimated about two hours remaining). The partial archive has not been opened or moved, and no dataset files are yet in the project `data/` folder; the browser download location has not yet been identified.
 - No model code or experiment has been implemented or executed as part of this session.
 
 ## Current working files and structure
@@ -61,7 +61,7 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 ## Known issues and limitations
 
 - No source code, dataset, ground-truth annotations, or checkpoints are present yet.
-- IDD Temporal Test Part II access requires an account and review/acceptance of the official dataset license. It has not been downloaded.
+- IDD Temporal Test Part II is still downloading and its path is not yet identified. Wait for completion before inspecting or extracting the archive; then place it under ignored `data/` if needed and verify its integrity first.
 - The selected temporal package is a test partition and must not be used for training or threshold tuning. Verify its videos/frames, labels, and temporal organization after acquisition; explicit collision-event labels and intersection/conflict cases remain unconfirmed.
 - Explicit collision-event ground truth has not been confirmed and may require a separate annotation protocol.
 - Dependency and hardware compatibility have not been validated; no model was loaded.
@@ -70,7 +70,7 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 ## Latest validation
 
 - Verified the official catalog lists IDD Temporal Test Part II as 7.8 GB and describes nearby frames (±15) around IDD Segmentation and Detection images.
-- Verified the official download route redirects to account registration when no signed-in session is present. No credentials were entered and no license was accepted.
+- Verified in Edge that the user-authorized download of `idd_temporal_test_2.zip` is active and that the portal identifies it as IDD Temporal Test Part II (7.8 GB).
 - Verified representative data, video, checkpoint, credential, cache, and results paths are ignored by Git.
 - Passed `git diff --check`, required documentation/experiment-section checks, and representative `.gitignore` checks for dataset, model-weight, and credential paths. Application tests were not run because no application code exists.
 
@@ -94,7 +94,7 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 ## Next recommended tasks
 
-1. Register/sign in to the official IDD portal and review/accept the dataset license.
-2. Download IDD Temporal Test Part II into ignored `data/` and verify archive integrity, contents, temporal continuity, and available annotations.
+1. Let the active IDD Temporal Test Part II download complete.
+2. Verify archive integrity; then inventory its contents and inspect temporal continuity and available annotations without using the test split for training or threshold tuning.
 3. Keep this test split for evaluation only; identify a separate training/validation source and inspect collision-event labels before fixing the evaluation protocol.
 4. Define a supported Python/dependency environment for YOLO11, ByteTrack, SAM 2.1, and the target hardware.
