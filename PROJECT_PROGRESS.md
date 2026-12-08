@@ -44,8 +44,8 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 - 2026-12-08: Inspected the specified `research.git` repository. It contained only a starter README at the initial commit; the working tree was clean on `main`.
 - 2026-12-08: Added project policy, research context, progress and experiment log documents, ignore rules, and the planned directory skeleton.
-- 2026-12-08: Selected IDD-3D and verified the official project page, catalog, and download route. The catalog lists 236 GiB; the download portal requires account login and displays a license before download.
-- 2026-12-08: Checked storage and project data folder. C: has about 237 GiB free, and `data/` contains only `.gitkeep`; the full dataset has not been downloaded because there is not enough room for reliable download and extraction.
+- 2026-12-08: Changed the acquisition target to **IDD Temporal Test — Part II (7.8 GB)** based on the official INSAAN catalog. The catalog describes nearby frames (±15) around IDD Segmentation and Detection images; this temporal package is more manageable than the initially considered 236 GiB IDD-3D package.
+- 2026-12-08: Confirmed C: has about 237 GiB free and `data/` contains only `.gitkeep`. The official portal redirected to account registration, so the package was not downloaded; registration/sign-in and review/acceptance of the portal license require the user.
 - No model code or experiment has been implemented or executed as part of this session.
 
 ## Current working files and structure
@@ -61,26 +61,25 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 ## Known issues and limitations
 
 - No source code, dataset, ground-truth annotations, or checkpoints are present yet.
-- Full IDD-3D acquisition requires a volume with substantially more free space and a user account plus review/acceptance of the official dataset license.
-- The dataset is multimodal with LiDAR and 3D annotations; camera alignment, usable sequences, and intersection/conflict cases must be checked after access.
+- IDD Temporal Test Part II access requires an account and review/acceptance of the official dataset license. It has not been downloaded.
+- The selected temporal package is a test partition and must not be used for training or threshold tuning. Verify its videos/frames, labels, and temporal organization after acquisition; explicit collision-event labels and intersection/conflict cases remain unconfirmed.
 - Explicit collision-event ground truth has not been confirmed and may require a separate annotation protocol.
 - Dependency and hardware compatibility have not been validated; no model was loaded.
 - All experimental metrics are pending; none have been measured.
 
 ## Latest validation
 
-- Verified the official catalog lists IDD-3D as 236 GiB.
-- Verified the official download route redirects to account login and indicates a dataset license is shown before download.
+- Verified the official catalog lists IDD Temporal Test Part II as 7.8 GB and describes nearby frames (±15) around IDD Segmentation and Detection images.
+- Verified the official download route redirects to account registration when no signed-in session is present. No credentials were entered and no license was accepted.
 - Verified representative data, video, checkpoint, credential, cache, and results paths are ignored by Git.
-- Documentation checks are recorded with the dataset plan commit; application tests were not run because no application code exists.
+- Passed `git diff --check`, required documentation/experiment-section checks, and representative `.gitignore` checks for dataset, model-weight, and credential paths. Application tests were not run because no application code exists.
 
 ## Latest Git information
 
 - Repository: `https://github.com/Gaurav35813/research.git`.
 - Branch: `main`.
-- Previous documentation commit: `d4170ab7e2c4af4b3e78acb07e0d1c3233a06872`.
-- IDD-3D plan commit: `c3790df333b84a809eba248281f5f6c1db92d730`.
-- Push status: verified on `origin/main`; the remote head matched the IDD-3D plan commit before this progress update.
+- Previous commit: `97372a6f72dd3f065278e09756167f0aff50fc0e`.
+- This dataset-plan update: recorded in the current `main` revision; push verification pending.
 
 ## Experimental results
 
@@ -95,7 +94,7 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 ## Next recommended tasks
 
-1. Arrange a volume with at least 500 GiB free, then sign in to the official IDD portal and review/accept its dataset license.
-2. Download IDD-3D from the official portal into the ignored `data/` directory and verify its archive and contents.
-3. Inspect camera/annotation alignment, sequence splits, and collision-event labels before fixing the evaluation protocol.
+1. Register/sign in to the official IDD portal and review/accept the dataset license.
+2. Download IDD Temporal Test Part II into ignored `data/` and verify archive integrity, contents, temporal continuity, and available annotations.
+3. Keep this test split for evaluation only; identify a separate training/validation source and inspect collision-event labels before fixing the evaluation protocol.
 4. Define a supported Python/dependency environment for YOLO11, ByteTrack, SAM 2.1, and the target hardware.

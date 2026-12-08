@@ -61,7 +61,7 @@ Metrics requiring unavailable ground truth must be marked as not calculable; no 
 
 ## Dataset selection
 
-IDD-3D (Indian Driving Dataset for 3D Unstructured Road Scenes, WACV 2023) is the selected dataset. Use synchronized camera frames for the YOLO and SAM experiments and use compatible annotations/instance IDs for evaluation. It is multimodal and includes LiDAR and 3D annotations; availability of explicit collision-event labels and intersection-only sequences is not established. Confirm camera/annotation alignment and define any additional collision-event annotation protocol before evaluating risk prediction. Acquisition requirements and status are recorded in docs/IDD3D_DATASET.md.
+The current acquisition target is **IDD Temporal Test — Part II (7.8 GB)**, an India-specific temporal-frame package listed in the official INSAAN catalog. The catalog describes IDD Temporal as nearby frames (±15) around images from IDD Segmentation and Detection. Verify the downloaded package structure, temporal continuity, and applicable annotations before treating it as suitable for tracking or evaluation. It is a test partition, so do not use it for training or tune thresholds on it. Explicit collision-event labels are not established. The initially considered IDD-3D package (236 GiB) is not the current target because its size leaves inadequate local storage headroom. Acquisition details are in `docs/IDD3D_DATASET.md`.
 
 ## Data and experiment records
 
