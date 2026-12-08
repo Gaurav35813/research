@@ -74,8 +74,8 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 - Repository: `https://github.com/Gaurav35813/research.git`.
 - Branch: `main`.
 - Starting commit inspected: `dda9c269c5e1415abfb8d68335a786072d08a891` (initial commit).
-- Commit for this documentation setup: pending commit.
-- Push status: pending verification.
+- Documentation setup commit: `904979a46bd7f383105b042306bf187d27de4bd6`.
+- Push status: verified on `origin/main`; remote head matched the setup commit before this progress-hash update.
 
 ## Experimental results
 
