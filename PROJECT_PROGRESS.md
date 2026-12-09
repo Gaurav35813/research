@@ -97,7 +97,8 @@ Training is **BLOCKED / NOT READY**. The local archive is the held-out IDD Tempo
 - Repository: `https://github.com/Gaurav35813/research.git`.
 - Branch: `main`.
 - Audit baseline: `be62c1c` (`docs: audit research and dataset readiness`), clean and synchronized with `origin/main` before this work.
-- Current audit documentation changes: pending commit and push verification.
+- Audit documentation commit: `132856f` (`docs: audit IDD dataset and training readiness`), pushed to `origin/main`; `git ls-remote` verified the remote ref at the same hash.
+- This final progress/log closeout is part of the current documentation update; its synchronization is verified before task completion.
 
 ## Experimental results
 
