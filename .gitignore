@@ -28,6 +28,8 @@ Thumbs.db
 data/**
 !data/.gitkeep
 !data/**/.gitkeep
+!data/metadata/
+!data/metadata/**
 *.mp4
 *.mov
 *.avi

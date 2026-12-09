@@ -19,13 +19,15 @@ The ±15-frame description suggests temporal context, but does not by itself est
 
 ## Acquisition status and storage
 
-- Status: not downloaded; `data/` contains only `.gitkeep`.
-- Access: official download route redirected to account registration in the current browser session. Registration/sign-in and review/acceptance of the displayed license are required before retrieval; neither was performed.
-- Storage check (2026-12-08): C: had approximately 237 GiB free; the listed 7.8 GB package fits comfortably.
-- Store the dataset under `data/` locally. `.gitignore` excludes dataset files; never commit or push the dataset, extracted copies, or derived copies.
+- Status (2026-12-09): archive downloaded and integrity-checked, stored outside the repository in the user's Favorites/Downloads folder. The repository `data/` folder still contains only `.gitkeep`; the archive was not extracted or copied into the project.
+- Local file: `idd_temporal_test_2.zip`, 8,397,390,674 bytes; SHA-256 `8f092518c210ae1143c9469efe104d8aa1203d5199efa32f48a9aeee3e81a9d6`.
+- Integrity: all 20,171 JPEG members passed ZIP CRC checks and OpenCV decode. The archive contains no annotation files, labels, videos, or frame-rate/timestamp metadata. Detailed counts are in [`docs/dataset_audit.md`](dataset_audit.md).
+- License: complete terms and acceptance status are not present in local project records or the archive. Confirm the official portal terms before using or sharing derived artifacts.
+- Storage: C: had approximately 237 GiB free on 2026-12-08 and 218.03 GiB at the 2026-12-09 audit. The archive remains outside the repository. `.gitignore` excludes all raw files under `data/`; never commit or push the dataset, extracted copies, or derived copies.
 
 ## Next acquisition steps
 
-1. Register/sign in to the official IDD portal and personally review/accept its displayed dataset license.
-2. Download IDD Temporal Test Part II into a local, ignored directory under `data/`.
-3. Verify archive integrity and contents, then document the checksum if available, temporal organization, labels, and limitations here and in `PROJECT_PROGRESS.md`.
+1. Confirm the official IDD portal's license terms and that use is permitted for this research.
+2. Keep Test Part II reserved for final evaluation; it must not be used for training, validation, or threshold selection.
+3. Acquire separate training and validation data (candidate partitions are IDD Temporal Train I–IV/Val and IDD Detection Train/Val) and verify their annotations and sequence separation.
+4. Obtain or create ground truth for tracking and collision-risk evaluation; the local Test Part II archive has images only.

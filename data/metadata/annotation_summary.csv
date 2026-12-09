@@ -1,0 +1,2 @@
+dataset_name,partition,image_count,annotation_file_count,annotation_formats,object_categories,bounding_boxes,semantic_masks,instance_masks,persistent_track_ids,collision_event_labels,notes
+IDD Temporal,Test Part II,20171,0,,unknown,no,no,no,no,no,"Archive contains JPEG frames only; no annotations or label metadata were present."

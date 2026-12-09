@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-12-09",
+  "dataset_name": "India Driving Dataset (IDD) Temporal",
+  "partition": "Test Part II",
+  "published_version": null,
+  "catalog_added_date": "2018-08-01",
+  "official_catalog_url": "https://insaan.iiit.ac.in/datasets/",
+  "local_archive": {
+    "filename": "idd_temporal_test_2.zip",
+    "location_note": "User Favorites/Downloads folder; outside the repository",
+    "path_template": "%USERPROFILE%\\Favorites\\Downloads\\idd_temporal_test_2.zip",
+    "repository_copy": false,
+    "extracted": false,
+    "bytes": 8397390674,
+    "sha256": "8f092518c210ae1143c9469efe104d8aa1203d5199efa32f48a9aeee3e81a9d6",
+    "zip_entries_total": 20840,
+    "file_entries": 20171,
+    "directory_entries": 669,
+    "uncompressed_member_bytes": 8404489102,
+    "integrity_check": "All file members read to EOF; all ZIP CRC checks passed",
+    "publisher_checksum_available": false
+  },
+  "contents": {
+    "file_types": {
+      ".jpeg": 20171
+    },
+    "video_count": 0,
+    "image_count": 20171,
+    "image_decode_failures": 0,
+    "image_dimensions_rgb": {
+      "1920x1080": 13258,
+      "1280x720": 6913
+    },
+    "sequence_folder_count": 651,
+    "drive_id_count": 17,
+    "sequence_images": {
+      "anchor_plus_30_neighbors": 650,
+      "anchor_plus_20_neighbors": 1,
+      "short_sequence_folder": "00134/592333_leftImg8bit"
+    },
+    "fps_metadata": null,
+    "timestamps": null
+  },
+  "annotations": {
+    "annotation_files": 0,
+    "formats": [],
+    "object_categories": null,
+    "bounding_boxes": false,
+    "semantic_masks": false,
+    "instance_masks": false,
+    "persistent_object_track_ids": false,
+    "collision_event_labels": false,
+    "calibrated_road_plane": false
+  },
+  "split_policy": {
+    "partition_role": "held-out test only",
+    "allowed_for_training": false,
+    "allowed_for_validation_or_threshold_selection": false,
+    "allowed_for_final_evaluation": true,
+    "training_readiness": "blocked: no independent training/validation dataset or track/risk ground truth is present locally"
+  },
+  "license": {
+    "terms_verified": false,
+    "acceptance_status_verified": false,
+    "notes": "The official portal directs users to sign in and view the dataset license; no license document or accepted-terms record was present in the archive or repository."
+  },
+  "inspection": {
+    "zip_crc_members_passed": 20171,
+    "opencv_decode_count": 20171,
+    "opencv_decode_failures": 0,
+    "archive_sha256": "8f092518c210ae1143c9469efe104d8aa1203d5199efa32f48a9aeee3e81a9d6"
+  }
+}

@@ -3,7 +3,7 @@
 ## Project status
 
 - Overall status: Planning.
-- Current phase: Phase 1 — project setup.
+- Current phase: Phase A — repository and dataset audit complete; training-readiness gate blocked.
 - Research approach: Exactly two independent experiments.
 - Last updated: 2026-12-09.
 
@@ -42,7 +42,9 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 ## Latest completed work
 
-- 2026-12-09: Audited the complete repository before implementation. `main` is clean and matches `origin/main` at `fe52987`; source, dataset, checkpoint, and result directories contain placeholders only. No archive matching IDD/Temporal was found in the checked Downloads locations. Dataset acquisition is therefore not currently verified as active or complete; earlier progress notes about a browser download are stale relative to the current repository audit. No training or experiments were run.
+- 2026-12-09: Audited the specified `research.git` checkout before implementation. It was clean on `main` and matched `origin/main` at `be62c1c`. Source and test directories contain placeholders only. The earlier checked Downloads locations did not include the actual `Favorites/Downloads` directory; an expanded search found the reported archive there.
+- 2026-12-09: Verified `idd_temporal_test_2.zip` in place (8,397,390,674 bytes; SHA-256 `8f092518c210ae1143c9469efe104d8aa1203d5199efa32f48a9aeee3e81a9d6`). All 20,171 JPEG archive members passed ZIP CRC reads and OpenCV decoding. The archive contains 651 temporal folders across 17 drive IDs; 650 contain 31 images and one contains 21. Only JPEG images are present; no annotations, labels, persistent object IDs, timestamps, FPS metadata, videos, or collision events were found. The archive remains outside the repository and was not extracted.
+- 2026-12-09: Recorded hardware and environment state. The installed `intersection` Conda environment is CPU-only in PyTorch and has no SAM 2 package. A dedicated compatible GPU environment has not been configured. Training readiness remains blocked because no independent training/validation dataset or track/risk ground truth was found locally; the test partition remains reserved for final evaluation.
 
 - 2026-12-08: Inspected the specified `research.git` repository. It contained only a starter README at the initial commit; the working tree was clean on `main`.
 - 2026-12-08: Added project policy, research context, progress and experiment log documents, ignore rules, and the planned directory skeleton.
@@ -62,40 +64,40 @@ YOLO is not to be used as a detection or tracking component in Experiment 2.
 
 ## Training readiness and exact next steps
 
-Training is **BLOCKED / NOT READY**. There is no verified training dataset or validation split; the selected IDD Temporal Test Part II is evaluation-only. No implementation, dependency environment, model checkpoint, label inventory, or supported hardware configuration is present. Do not start training on the test split.
+Training is **BLOCKED / NOT READY**. The local archive is the held-out IDD Temporal Test Part II partition and is image-only. No independent training/validation set or track/risk ground truth is present locally. Official IDD Temporal Train Parts I–IV and IDD Temporal Val are acquisition candidates; official IDD Detection train/validation partitions with boxes are candidates for YOLO detector training only. Their local availability, annotations, license terms, sequence overlap, and suitability have not been verified. Do not use the test partition for training, validation, or threshold selection.
 
-1. Confirm dataset acquisition/access and license, then inventory the archive and verify integrity and labels. Keep the test partition reserved for final evaluation.
-2. Select and document a separate training/validation source with compatible road-user labels; establish whether it has dense tracks and collision-event ground truth. If collision labels are absent, define an annotation protocol before supervised collision evaluation.
-3. Determine hardware and a supported Python environment; document framework/model versions and pretrained-weight provenance. YOLO11 may use documented pretrained weights and validation data; SAM 2.1 methodology must be chosen and recorded separately. Do not imply training if only pretrained inference/adaptation is performed.
-4. Specify shared classes, frame sampling/observation windows, prediction horizon, coordinate assumptions, risk labels/threshold calibration split, and metric eligibility before runs.
-5. Implement and validate reproducible data loaders and one experiment at a time. Record configuration, revision, hardware, outputs, errors, and eligible metrics; compare both approaches on the same held-out videos and protocol.
+1. Confirm the official license terms and accepted-use status for the downloaded test archive; do not redistribute it.
+2. Acquire an independent training/validation source. Verify its annotations and confirm split/sequence separation from Test Part II before use.
+3. Identify track and collision-event ground truth or define an annotation protocol; detection-box data alone is insufficient for tracking and collision-risk evaluation.
+4. After the data gate is cleared, create a dedicated version-pinned environment compatible with Windows, the RTX 3050, PyTorch CUDA, Ultralytics, SAM 2.1, OpenCV, NumPy, and TorchVision. The existing environment is CPU-only and is not a validated training environment.
+5. Specify shared classes, frame sampling/observation windows, prediction horizon, coordinate assumptions, risk labels/threshold calibration split, and metric eligibility before implementing pipelines or running experiments.
 
-- No source code, dataset, ground-truth annotations, or checkpoints are present yet.
-- IDD Temporal Test Part II acquisition status and destination need confirmation before inspection.
-- The selected temporal package is a test partition and must not be used for training or threshold tuning. Verify its videos/frames, labels, and temporal organization after acquisition; explicit collision-event labels and intersection/conflict cases remain unconfirmed.
+- No source code, model checkpoint, annotation, or ground-truth labels are present in the repository. The Test Part II archive is present locally outside the repository.
+- The selected temporal package is a test partition and must not be used for training or threshold tuning. It contains JPEG frames only; explicit collision-event labels, object categories, dense object tracks, and intersection/conflict labels are absent from the archive.
 - Explicit collision-event ground truth has not been confirmed and may require a separate annotation protocol.
-- Dependency and hardware compatibility have not been validated; no model was loaded.
+- GPU and software inventory is recorded in `docs/dataset_audit.md`; framework/CUDA compatibility has not been validated and no model was loaded.
 - All experimental metrics are pending; none have been measured.
 
 ## Latest validation
 
-- Verified the official catalog lists IDD Temporal Test Part II as 7.8 GB and describes nearby frames (±15) around IDD Segmentation and Detection images.
-- The 2026-12-08 browser check recorded an active download; current status was not independently verifiable in this audit.
-- Verified representative data, video, checkpoint, credential, cache, and results paths are ignored by Git.
-- Passed `git diff --check`, required documentation/experiment-section checks, and representative `.gitignore` checks for dataset, model-weight, and credential paths. Application tests were not run because no application code exists.
+- Official catalog lists Test Part II as 7.8 GB and describes nearby frames (±15) around IDD Segmentation and Detection images.
+- Verified every archive member's ZIP CRC and decoded all 20,171 images with OpenCV; all passed. Recorded archive SHA-256 and image dimensions in `data/metadata/dataset_inventory.json`.
+- Verified `.gitignore` excludes raw data and permits only the new small `data/metadata/` audit records.
+- No application tests were run because the source and test directories contain only placeholders; no model, training, inference, or experiment was run.
 
 ## Dataset audit
 
-- Repository `data/` contains only `.gitkeep`; no dataset files are tracked or present there.
-- No IDD/Temporal archive was found in `C:\Users\Gaura\Downloads` or `C:\Users\Gaura\OneDrive\Downloads` during this audit. This is a limited location check, not proof that no download exists elsewhere.
-- `docs/IDD3D_DATASET.md` records the earlier access/license gate and a not-downloaded status. The prior 2026-12-08 progress note reports an active browser download, but this was not independently observable in the current audit; confirm its status before relying on it.
+- Repository `data/` contains only `.gitkeep`; the archive is outside Git at `Favorites/Downloads/idd_temporal_test_2.zip` and remains unextracted.
+- Archive contents are 20,171 `.jpeg` images only, with 13,258 at 1920×1080 and 6,913 at 1280×720. There are 650 groups with 30 neighboring frames plus an anchor and one group with 20 neighbors plus an anchor. FPS, timestamps, categories, object tracks, and collision labels are not supplied.
+- The official portal's full license text and whether it was accepted are not verifiable from the archive or local project records.
+- Full inventory and limitations: `docs/dataset_audit.md`, `data/metadata/dataset_inventory.json`, and `data/metadata/annotation_summary.csv`.
 
 ## Latest Git information
 
 - Repository: `https://github.com/Gaurav35813/research.git`.
 - Branch: `main`.
-- Previous commit: `97372a6f72dd3f065278e09756167f0aff50fc0e`.
-- This dataset-plan update: recorded in the current `main` revision; push verification pending.
+- Audit baseline: `be62c1c` (`docs: audit research and dataset readiness`), clean and synchronized with `origin/main` before this work.
+- Current audit documentation changes: pending commit and push verification.
 
 ## Experimental results
 
@@ -116,7 +118,7 @@ Training is **BLOCKED / NOT READY**. There is no verified training dataset or va
 
 ## Next recommended tasks
 
-1. Confirm whether the previously reported browser download is still active and identify its destination; current checked Downloads locations and repository data directory contain no archive.
-2. Once obtained, verify archive integrity and inventory temporal organization and annotations; reserve the test split for evaluation only.
-3. Identify a separate training/validation source and inspect track and collision-event labels before fixing evaluation.
-4. Define a supported Python/dependency environment for YOLO11, ByteTrack, SAM 2.1, and the target hardware.
+1. Confirm the IDD license terms/acceptance in the official portal.
+2. Acquire and audit separate train/validation partitions; do not use Test Part II for model selection.
+3. Obtain or create separate tracking and collision-risk ground truth and define eligible metrics.
+4. Then choose and verify a CUDA-enabled Python environment before implementing training or inference pipelines.
